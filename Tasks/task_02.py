@@ -1,3 +1,4 @@
+# © 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the LICENSE file.
 # %% [markdown]
 # # Task 2: Clean the Individual Booking Records
 #
@@ -11,6 +12,8 @@
 # 2. Detects and removes extreme revenue values (outliers).
 # 3. Converts the three date columns into proper dates.
 # 4. Saves a clean file for the next tasks.
+#
+# *© 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the LICENSE file.*
 
 # %%
 # pandas is the library used to work with tables of data.
@@ -22,7 +25,7 @@ import pandas as pd
 # main project folder, and the code must be run from that main folder.
 # You only need to edit a name if you renamed the folder in your own copy of the project.
 # (In Google Colab, use the notebooks: their first cell connects to your Google Drive folder for you.)
-DATA_DIR = Path("data")             # folder holding the 6 ORIGINAL csv files (never changed)
+DATA_DIR = Path("data")             # folder holding the 6 original csv files (this public copy keeps the first 100 rows of each)
 CLEAN_DIR = Path("cleaned_data")    # folder for the cleaned files that the tasks create and reuse
 CLEAN_DIR.mkdir(exist_ok=True)      # create the cleaned_data folder if it does not exist yet
 
