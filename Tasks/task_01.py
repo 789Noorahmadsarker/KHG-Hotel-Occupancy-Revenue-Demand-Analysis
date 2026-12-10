@@ -1,3 +1,4 @@
+# © 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the LICENSE file.
 # %% [markdown]
 # # Task 1: Prepare the Daily Room-Availability Table
 #
@@ -12,6 +13,8 @@
 # 3. Removes impossible records (more rooms sold than rooms available).
 # 4. Creates the occupancy percentage (`occ_pct`) column.
 # 5. Saves a clean file for the next tasks.
+#
+# *© 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the LICENSE file.*
 
 # %%
 # Tools we need: pandas is the library used to work with tables of data.
@@ -23,7 +26,7 @@ import pandas as pd
 # main project folder, and the code must be run from that main folder.
 # You only need to edit a name if you renamed the folder in your own copy of the project.
 # (In Google Colab, use the notebooks: their first cell connects to your Google Drive folder for you.)
-DATA_DIR = Path("data")             # folder holding the 6 ORIGINAL csv files (never changed)
+DATA_DIR = Path("data")             # folder holding the 6 original csv files (this public copy keeps the first 100 rows of each)
 CLEAN_DIR = Path("cleaned_data")    # folder for the cleaned files that the tasks create and reuse
 CLEAN_DIR.mkdir(exist_ok=True)      # create the cleaned_data folder if it does not exist yet
 
@@ -65,59 +68,71 @@ print(
 
 # %% [markdown]
 # ## Step 2: Fill in missing capacity values
+#
+# A few rows have no capacity written down. A hotel's capacity for a room type is almost
+# always the same number every day, so we fill each gap with the most common
+# capacity recorded for that same hotel and room type.
 
 # %%
-# Count empty (missing) cells in every column.
+# Count the empty (missing) cells in every column.
+print("Missing values per column:")
 print(agg.isna().sum())
 
-# Show the rows where capacity is missing.
-agg[agg["capacity"].isna()]
+# Show the rows that have no capacity.
+print("\nRows with missing capacity:")
+print(agg[agg["capacity"].isna()].to_string(index=False))
 
 # %%
-# Capacity differs a lot between hotels and room types (from 3 to 50), so using one overall
-# average would be inaccurate. Instead, we fill each gap with the typical (median) capacity
-# of the SAME hotel and SAME room type.
-group_median = agg.groupby(["property_id", "room_category"])["capacity"].transform("median")
-agg["capacity"] = agg["capacity"].fillna(group_median)
+# For every hotel + room type, find its most common (typical) capacity.
+typical_capacity = agg.groupby(["property_id", "room_category"])["capacity"].agg(
+    lambda values: values.mode().iloc[0]
+)
 
-# Safety check: no missing capacity should remain.
-assert agg["capacity"].isna().sum() == 0
-print("Missing values left:", int(agg.isna().sum().sum()))
+# Use it to fill each gap, then check that nothing is missing any more.
+missing_rows = agg["capacity"].isna()
+agg.loc[missing_rows, "capacity"] = [
+    typical_capacity[(pid, room)]
+    for pid, room in zip(agg.loc[missing_rows, "property_id"], agg.loc[missing_rows, "room_category"])
+]
+print("Missing capacity values left:", int(agg["capacity"].isna().sum()))
 
 # %% [markdown]
 # ## Step 3: Remove impossible records
+#
+# A hotel cannot sell more rooms than it has. Any row where successful bookings are higher
+# than capacity is a data error, so we list those rows and remove them.
 
 # %%
-# A hotel cannot sell more rooms than it has, so these rows must be data-entry errors.
-over_capacity = agg[agg["successful_bookings"] > agg["capacity"]]
-print("Rows with bookings greater than capacity:", len(over_capacity))
-over_capacity
+# Find the impossible rows (more rooms sold than rooms available).
+impossible = agg["successful_bookings"] > agg["capacity"]
+print("Impossible rows found:", int(impossible.sum()))
+print(agg[impossible].to_string(index=False))
 
-# %%
-# Keep only valid rows. ".copy()" makes an independent table so later edits are safe.
-agg_clean = agg[agg["successful_bookings"] <= agg["capacity"]].copy()
-print("Rows before:", len(agg), "| Rows after:", len(agg_clean))
+# Keep only the valid rows.
+agg = agg[~impossible].copy()
+print("Rows after removal:", len(agg))
 
 # %% [markdown]
 # ## Step 4: Create the occupancy percentage
+#
+# Occupancy % = rooms sold divided by rooms available, times 100. We also turn the date text
+# (for example "1-May-22") into a real date so that days can be sorted and grouped later.
 
 # %%
-# Convert the date text (for example "1-May-22") into real dates so they can be matched
-# with other tables later.
-agg_clean["check_in_date"] = pd.to_datetime(agg_clean["check_in_date"], format="%d-%b-%y")
+# Turn the date text into real dates.
+agg["check_in_date"] = pd.to_datetime(agg["check_in_date"], format="%d-%b-%y")
 
-# Occupancy % = rooms sold divided by rooms available, multiplied by 100, rounded to 2 decimals.
-agg_clean["occ_pct"] = (
-    agg_clean["successful_bookings"] / agg_clean["capacity"] * 100
-).round(2)
+# Calculate occupancy as a percentage, rounded to 2 decimal places.
+agg["occ_pct"] = (agg["successful_bookings"] / agg["capacity"] * 100).round(2)
 
-# Occupancy can now never exceed 100%.
-print("Occupancy range:", agg_clean["occ_pct"].min(), "to", agg_clean["occ_pct"].max())
-agg_clean.head()
+# A final safety check: occupancy must now be between 0 and 100 for every row.
+assert agg["occ_pct"].between(0, 100).all()
+agg.head()
 
 # %% [markdown]
-# ## Step 5: Save the clean table for the next tasks
+# ## Step 5: Save the clean file
 
 # %%
-agg_clean.to_csv(CLEAN_DIR / "clean_aggregated_bookings.csv", index=False)
-print("Saved:", CLEAN_DIR / "clean_aggregated_bookings.csv", "| rows:", len(agg_clean))
+# Save the clean table. Tasks 3, 4, 5, 8, 12 and 15 read this file.
+agg.to_csv(CLEAN_DIR / "clean_aggregated_bookings.csv", index=False)
+print("Saved:", CLEAN_DIR / "clean_aggregated_bookings.csv", "| rows:", len(agg))
