@@ -1,3 +1,4 @@
+# © 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the LICENSE file.
 # %% [markdown]
 # # Task 15: Can We See a Soft Week Coming? Demand Forecasting with Booking Pace
 #
@@ -29,6 +30,8 @@
 # as in Tasks 3 to 5 and 12.
 #
 # **Run Tasks 1 and 2 first.**
+#
+# *© 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the LICENSE file.*
 
 # %%
 # Tools: pandas works with tables, numpy does the maths, matplotlib and seaborn draw charts.
@@ -44,7 +47,7 @@ from matplotlib.dates import DateFormatter
 # main project folder, and the code must be run from that main folder.
 # You only need to edit a name if you renamed the folder in your own copy of the project.
 # (In Google Colab, use the notebooks: their first cell connects to your Google Drive folder for you.)
-DATA_DIR = Path("data")             # folder holding the 6 ORIGINAL csv files (never changed)
+DATA_DIR = Path("data")             # folder holding the 6 original csv files (this public copy keeps the first 100 rows of each)
 CLEAN_DIR = Path("cleaned_data")    # folder for the cleaned files that the tasks create and reuse
 OUT_DIR = Path("outputs")           # folder where the charts (PNG pictures) are saved
 OUT_DIR.mkdir(exist_ok=True)        # create the outputs folder if it does not exist yet
@@ -311,6 +314,8 @@ ax2.set_ylabel("Average miss (occupancy points)")
 ax2.set_title(f"Booking pace cuts the average miss from {best_simple['Whole chain']:.1f} "
               f"to {miss['Booking pace']:.1f} points", fontsize=10.5, pad=28)
 fig.tight_layout()
+# Add the author's copyright mark in the bottom-right corner of the chart.
+fig.text(0.995, 0.003, "© Noor Ahmad Sarker", ha="right", va="bottom", fontsize=7.5, color="#7a7a7a")
 fig.savefig(OUT_DIR / "task15_signal_and_accuracy.png", dpi=150)
 plt.show()
 
@@ -351,5 +356,7 @@ pace_wins_everywhere = bool((level_table["Booking pace"] < best_simple).all())
 ax2.set_title("Booking pace wins at every level of detail" if pace_wins_everywhere
               else "Booking pace does not win at every level", pad=30)
 fig.tight_layout()
+# Add the author's copyright mark in the bottom-right corner of the chart.
+fig.text(0.995, 0.003, "© Noor Ahmad Sarker", ha="right", va="bottom", fontsize=7.5, color="#7a7a7a")
 fig.savefig(OUT_DIR / "task15_forecast_vs_actual.png", dpi=150)
 plt.show()
