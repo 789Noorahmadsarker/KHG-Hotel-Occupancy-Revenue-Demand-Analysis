@@ -1,3 +1,4 @@
+# © 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the LICENSE file.
 # %% [markdown]
 # # Task 14: Hotel Performance Matrix and Ranking
 #
@@ -26,6 +27,8 @@
 # - **Volume players:** busy but cheaper. **Needs attention:** quieter and cheaper.
 #
 # **Run Tasks 2 and 8 first** (Task 8 creates the hotel KPI file used here).
+#
+# *© 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the LICENSE file.*
 
 # %%
 # Tools: pandas works with tables, numpy does the maths, matplotlib and seaborn draw charts.
@@ -222,6 +225,8 @@ ax.legend(handles=[plt.Line2D([], [], marker="o", color=BLUE, linestyle="", mark
                    plt.Line2D([], [], marker="o", color=ORANGE, linestyle="", markersize=9, label="Business")],
           frameon=False, ncol=2, loc="lower left", bbox_to_anchor=(0, 1.0))
 fig.tight_layout()
+# Add the author's copyright mark in the bottom-right corner of the chart.
+fig.text(0.995, 0.003, "© Noor Ahmad Sarker", ha="right", va="bottom", fontsize=7.5, color="#7a7a7a")
 fig.savefig(OUT_DIR / "task14_performance_matrix.png", dpi=150)
 plt.show()
 
@@ -242,5 +247,7 @@ ax.set_title(f"{len(leaders)} steady leaders (blue) and {len(laggards)} steady l
 ax.xaxis.grid(True, color=GRID, linewidth=0.6)
 ax.set_axisbelow(True)
 fig.tight_layout()
+# Add the author's copyright mark in the bottom-right corner of the chart.
+fig.text(0.995, 0.003, "© Noor Ahmad Sarker", ha="right", va="bottom", fontsize=7.5, color="#7a7a7a")
 fig.savefig(OUT_DIR / "task14_rank_stability.png", dpi=150)
 plt.show()
