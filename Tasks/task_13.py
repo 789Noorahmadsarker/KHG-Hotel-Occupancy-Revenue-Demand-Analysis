@@ -1,3 +1,4 @@
+# © 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the LICENSE file.
 # %% [markdown]
 # # Task 13: What Drives Guest Satisfaction?
 #
@@ -15,6 +16,8 @@
 # Only guests who stayed and chose to leave a rating are included (about 60% of stays).
 #
 # **Run Task 2 first.**
+#
+# *© 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the LICENSE file.*
 
 # %%
 # Tools: pandas works with tables, numpy does the statistics, matplotlib and seaborn draw charts.
@@ -30,7 +33,7 @@ from matplotlib.colors import LinearSegmentedColormap
 # main project folder, and the code must be run from that main folder.
 # You only need to edit a name if you renamed the folder in your own copy of the project.
 # (In Google Colab, use the notebooks: their first cell connects to your Google Drive folder for you.)
-DATA_DIR = Path("data")             # folder holding the 6 ORIGINAL csv files (never changed)
+DATA_DIR = Path("data")             # folder holding the 6 original csv files (this public copy keeps the first 100 rows of each)
 CLEAN_DIR = Path("cleaned_data")    # folder for the cleaned files that the tasks create and reuse
 OUT_DIR = Path("outputs")           # folder where the charts (PNG pictures) are saved
 OUT_DIR.mkdir(exist_ok=True)        # create the outputs folder if it does not exist yet
@@ -213,6 +216,8 @@ ax2.set_xlabel("Share of rating variation explained (%)")
 ax2.set_ylabel("")
 ax2.set_title("What explains satisfaction? The hotel itself", pad=28)
 fig.tight_layout()
+# Add the author's copyright mark in the bottom-right corner of the chart.
+fig.text(0.995, 0.003, "© Noor Ahmad Sarker", ha="right", va="bottom", fontsize=7.5, color="#7a7a7a")
 fig.savefig(OUT_DIR / "task13_satisfaction_overview.png", dpi=150)
 plt.show()
 
@@ -239,5 +244,7 @@ ax2.invert_yaxis()
 ax2.set_xlabel("Average rating (with 95% margin of error)")
 ax2.set_title("Hotel ratings: best three in blue, lowest three in orange", pad=14)
 fig.tight_layout()
+# Add the author's copyright mark in the bottom-right corner of the chart.
+fig.text(0.995, 0.003, "© Noor Ahmad Sarker", ha="right", va="bottom", fontsize=7.5, color="#7a7a7a")
 fig.savefig(OUT_DIR / "task13_rating_heatmap_and_hotels.png", dpi=150)
 plt.show()
