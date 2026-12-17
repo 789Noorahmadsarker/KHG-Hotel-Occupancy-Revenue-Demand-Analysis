@@ -124,25 +124,13 @@ Each task has a Python file with the code and a short page with the printed resu
 hotel-occupancy-revenue-eda/
 ├── README.md          This guide
 ├── LICENSE            View-only license (© 2026 Noor Ahmad Sarker)
-├── data/              Sample of the 6 data files (first 100 rows of each)
-├── tasks/             The 15 tasks as plain Python files
-├── sample_outputs/    Printed results and charts for each task, readable as web pages
-└── outputs/           The 20 charts, as images
+├── Dataset/              Sample of the 6 data files (first 100 rows of each)
+├── Tasks/             The 15 tasks as plain Python files
+├── Sample_Outputs/    Printed results and charts for each task, readable as web pages
+└── Visual_Outputs/           The 20 charts, as images
 ```
 
 When the tasks are run on the full dataset, they also create a `cleaned_data` folder (clean versions of the data, created by Tasks 1, 2 and 8). That folder is not included here.
-
----
-
-## Running the code (full dataset)
-
-The full dataset is available on request. With it, the tasks run in number order:
-
-1. Put the six full data files in `data/`.
-2. Run **Task 1** and **Task 2**, which create the clean files in `cleaned_data/`.
-3. Run **Task 8** before **Task 14** (Task 14 uses the hotel scorecard from Task 8). The other tasks can run in any order after Tasks 1 and 2.
-
-The Python files are run from the project folder, for example `python tasks/task_1_prepare_aggregated_bookings.py`. Python with `pandas`, `numpy`, `matplotlib` and `seaborn` is needed.
 
 ---
 
@@ -179,9 +167,9 @@ Data cleaning and validation · hospitality KPIs (occupancy, ADR, RevPAR) · pla
 
 **Noor Ahmad Sarker** is an Analytics Engineer who works with business intelligence, data analytics and data warehousing, using Power BI, SQL, Snowflake and Python.
 
-- LinkedIn: <add your LinkedIn link>
-- Portfolio: <add your portfolio link>
-- Email: <add your email>
+- LinkedIn: www.linkedin.com/in/noor-ahmad-sarker-7404521a0
+- Portfolio: https://codebasics.io/portfolio/Noor-Ahmad-Sarker
+- Email: rayhan.ruet1559@gmail.com
 
 ---
 
