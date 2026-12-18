@@ -29,7 +29,8 @@ Hyderabad    56.33
 Name: occ_pct, dtype: float64
 ```
 
-![task3 occupancy room class city](../Visual_Outputs/task03_occupancy_room_class_city.png)
+![task3 occupancy room class city]
+(../Visual_Outputs/task03_occupancy_room_class_city.png)
 
 ---
 *© Noor Ahmad Sarker*
