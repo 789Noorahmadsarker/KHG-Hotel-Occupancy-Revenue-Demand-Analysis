@@ -2,7 +2,7 @@
 
 *© 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the [LICENSE](../LICENSE) file.*
 
-Sample output from running `tasks/task_3_occupancy_by_room_class_and_city.py` on the project data.
+Sample output from running `tasks/task_03_occupancy_by_room_class_and_city.py` on the project data.
 
 ## Sample output
 
