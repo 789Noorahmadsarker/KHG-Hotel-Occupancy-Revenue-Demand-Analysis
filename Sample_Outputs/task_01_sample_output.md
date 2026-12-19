@@ -74,7 +74,7 @@ Rows after removal: 9194
 2        19563    2022-05-01           RT1                   23      30.0    76.67
 4        16558    2022-05-01           RT1                   18      19.0    94.74
 5        17560    2022-05-01           RT1                   28      40.0    70.00
-Saved: clean_aggregated_bookings.csv | rows: 9194
+Saved: cleaned_data/clean_aggregated_bookings.csv | rows: 9194
 ```
 
 ---
