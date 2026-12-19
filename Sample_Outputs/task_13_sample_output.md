@@ -78,9 +78,9 @@ Smallest cell has 1,095 ratings
        17564   Chennai        2.30 1.03     1671    0.05
 ```
 
-![task13 satisfaction overview](../outputs/task13_satisfaction_overview.png)
+[task13 satisfaction overview](../Visual_Outputs/task13_satisfaction_overview.png)
 
-![task13 rating heatmap and hotels](../outputs/task13_rating_heatmap_and_hotels.png)
+[task13 rating heatmap and hotels](../Visual_Outputs/task13_rating_heatmap_and_hotels.png)
 
 ---
 *© Noor Ahmad Sarker*
