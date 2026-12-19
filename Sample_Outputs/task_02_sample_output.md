@@ -2,7 +2,7 @@
 
 *© 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the [LICENSE](../LICENSE) file.*
 
-Sample output from running `tasks/task_2_clean_booking_transactions.py` on the project data.
+Sample output from running `Tasks/task_02.py` on the project data.
 
 ## Sample output
 
@@ -45,7 +45,7 @@ no_guests          134573.0      2.04     1.03      1.0      1.0      2.0      2
 ratings_given       56676.0      3.62     1.23      1.0      3.0      4.0      5.0      5.0
 revenue_generated  134573.0  14915.96  6452.68   6500.0   9900.0  13500.0  18000.0  45220.0
 revenue_realized   134573.0  12695.98  6927.79   2600.0   7600.0  11700.0  15300.0  45220.0
-Saved: cleaned_data/clean_bookings.csv | rows: 134573
+Saved: clean_bookings.csv | rows: 134573
 ```
 
 ---
