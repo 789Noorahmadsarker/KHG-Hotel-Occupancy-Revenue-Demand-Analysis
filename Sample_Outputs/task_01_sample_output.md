@@ -2,7 +2,7 @@
 
 *© 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the [LICENSE](../LICENSE) file.*
 
-Sample output from running `tasks/task_1_prepare_aggregated_bookings.py` on the project data.
+Sample output from running `Tasks/task_01.py` on the project data.
 
 ## Sample output
 
