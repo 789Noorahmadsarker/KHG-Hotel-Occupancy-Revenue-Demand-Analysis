@@ -2,7 +2,7 @@
 
 *© 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the [LICENSE](../LICENSE) file.*
 
-Sample output from running `tasks/task_13_guest_satisfaction_drivers.py` on the project data.
+Sample output from running `Tasks/task_13.py` on the project data.
 
 ## Sample output
 
