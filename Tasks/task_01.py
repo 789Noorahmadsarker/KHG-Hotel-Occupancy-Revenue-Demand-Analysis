@@ -25,9 +25,8 @@ import pandas as pd
 # These lines tell Python where your project folders are. Each name is a folder inside the
 # main project folder, and the code must be run from that main folder.
 # You only need to edit a name if you renamed the folder in your own copy of the project.
-# (In Google Colab, use the notebooks: their first cell connects to your Google Drive folder for you.)
-DATA_DIR = Path("data")             # folder holding the 6 original csv files (this public copy keeps the first 100 rows of each)
-CLEAN_DIR = Path("cleaned_data")    # folder for the cleaned files that the tasks create and reuse
+DATA_DIR = Path("Dataset")          # folder holding the 6 original csv files (this public copy keeps the first 100 rows of each)
+CLEAN_DIR = Path("cleaned_data")    # folder for the cleaned files; created when this task runs (not stored in the repository)
 CLEAN_DIR.mkdir(exist_ok=True)      # create the cleaned_data folder if it does not exist yet
 
 # %% [markdown]
@@ -35,7 +34,11 @@ CLEAN_DIR.mkdir(exist_ok=True)      # create the cleaned_data folder if it does 
 
 # %%
 # Read the aggregated bookings file into a table (called a "DataFrame").
-agg = pd.read_csv(DATA_DIR / "fact_aggregated_bookings.csv")
+# The public copy names this file "fact_aggregated_bookings_sample_datatable.csv"; the full dataset uses the plain name.
+agg_file = DATA_DIR / "fact_aggregated_bookings.csv"
+if not agg_file.exists():
+    agg_file = DATA_DIR / "fact_aggregated_bookings_sample_datatable.csv"
+agg = pd.read_csv(agg_file)
 
 # Show how many rows and columns the table has, then the first five rows.
 print("Rows, columns:", agg.shape)
