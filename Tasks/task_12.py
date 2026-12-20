@@ -1,3 +1,4 @@
+# © 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the LICENSE file.
 # %% [markdown]
 # # Task 12: Demand Seasonality and "Soft Weeks"
 #
@@ -15,6 +16,8 @@
 # The calendar table counts weeks from Sunday to Saturday, and this task follows it.
 #
 # **Run Task 1 first.**
+#
+# *© 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the LICENSE file.*
 
 # %%
 # Tools: pandas works with tables, numpy does the maths, matplotlib and seaborn draw charts.
@@ -29,11 +32,10 @@ from matplotlib.colors import LinearSegmentedColormap
 # These lines tell Python where your project folders are. Each name is a folder inside the
 # main project folder, and the code must be run from that main folder.
 # You only need to edit a name if you renamed the folder in your own copy of the project.
-# (In Google Colab, use the notebooks: their first cell connects to your Google Drive folder for you.)
-DATA_DIR = Path("data")             # folder holding the 6 ORIGINAL csv files (never changed)
-CLEAN_DIR = Path("cleaned_data")    # folder for the cleaned files that the tasks create and reuse
-OUT_DIR = Path("outputs")           # folder where the charts (PNG pictures) are saved
-OUT_DIR.mkdir(exist_ok=True)        # create the outputs folder if it does not exist yet
+DATA_DIR = Path("Dataset")          # folder holding the 6 original csv files (this public copy keeps the first 100 rows of each)
+CLEAN_DIR = Path("cleaned_data")    # cleaned files made by Tasks 1, 2 and 8 (run those first; not stored in the repository)
+OUT_DIR = Path("Visual_Outputs")    # folder where the charts (PNG pictures) are saved
+OUT_DIR.mkdir(exist_ok=True)        # create the Visual_Outputs folder if it does not exist yet
 
 # Chart look: one clean, colour-blind-friendly style used by every chart in this project.
 INK, SOFT, GRID = "#0b0b0b", "#52514e", "#e3e2de"
@@ -51,7 +53,11 @@ sns.set_theme(style="white", rc={
 # %%
 agg = pd.read_csv(CLEAN_DIR / "clean_aggregated_bookings.csv", parse_dates=["check_in_date"])
 hotels = pd.read_csv(DATA_DIR / "dim_hotels.csv")
-calendar = pd.read_csv(DATA_DIR / "dim_date.csv")
+# The public copy names this file "dim_date_sample_datatable.csv"; the full dataset uses the plain name.
+calendar_file = DATA_DIR / "dim_date.csv"
+if not calendar_file.exists():
+    calendar_file = DATA_DIR / "dim_date_sample_datatable.csv"
+calendar = pd.read_csv(calendar_file)
 
 # Calendar dates are text such as "01-May-22": convert them to real dates so they match.
 calendar["date"] = pd.to_datetime(calendar["date"], format="%d-%b-%y")
@@ -166,6 +172,8 @@ ax2.set_ylabel("")
 ax2.set_xlabel("")
 ax2.set_title("Every day of the season: darker rows are stronger weeks")
 fig.tight_layout()
+# Add the author's copyright mark in the bottom-right corner of the chart.
+fig.text(0.995, 0.003, "© Noor Ahmad Sarker", ha="right", va="bottom", fontsize=7.5, color="#7a7a7a")
 fig.savefig(OUT_DIR / "task12_weekday_pattern_and_heatmap.png", dpi=150)
 plt.show()
 
@@ -186,5 +194,7 @@ ax.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=BLUE, label="Normal week"),
 ax.yaxis.grid(True, color=GRID, linewidth=0.6)
 ax.set_axisbelow(True)
 fig.tight_layout()
+# Add the author's copyright mark in the bottom-right corner of the chart.
+fig.text(0.995, 0.003, "© Noor Ahmad Sarker", ha="right", va="bottom", fontsize=7.5, color="#7a7a7a")
 fig.savefig(OUT_DIR / "task12_weekly_demand.png", dpi=150)
 plt.show()
