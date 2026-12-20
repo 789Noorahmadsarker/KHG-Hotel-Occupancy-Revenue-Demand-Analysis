@@ -24,9 +24,8 @@ import pandas as pd
 # These lines tell Python where your project folders are. Each name is a folder inside the
 # main project folder, and the code must be run from that main folder.
 # You only need to edit a name if you renamed the folder in your own copy of the project.
-# (In Google Colab, use the notebooks: their first cell connects to your Google Drive folder for you.)
-DATA_DIR = Path("data")             # folder holding the 6 original csv files (this public copy keeps the first 100 rows of each)
-CLEAN_DIR = Path("cleaned_data")    # folder for the cleaned files that the tasks create and reuse
+DATA_DIR = Path("Dataset")          # folder holding the 6 original csv files (this public copy keeps the first 100 rows of each)
+CLEAN_DIR = Path("cleaned_data")    # folder for the cleaned files; created when this task runs (not stored in the repository)
 CLEAN_DIR.mkdir(exist_ok=True)      # create the cleaned_data folder if it does not exist yet
 
 # %% [markdown]
