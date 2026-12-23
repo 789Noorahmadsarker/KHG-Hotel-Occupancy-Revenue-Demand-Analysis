@@ -8,7 +8,7 @@ By **Noor Ahmad Sarker**, Analytics Engineer · © 2026 Noor Ahmad Sarker, all r
 
 ## About this project
 
-Kaveri Hospitality Group (KHG) is a South Indian hospitality company with 25 hotels across Bangalore, Chennai, Kochi and Hyderabad. This Python project studies 134,573 bookings from May to July 2022 to answer practical business questions in 15 simple tasks. Each task starts with a plain question and ends with a clear chart.
+Kaveri Hospitality Group (KHG) is a South Indian hospitality company with 25 hotels across Bangalore, Chennai, Kochi and Hyderabad. This Python project studies 134,573 bookings from May to July 2022 to answer practical business questions in 15 simple tasks. Each task starts with a plain question and ends with a clear answer, shown in a chart where it helps.
 
 First, the data is cleaned and checked so the results can be trusted. Then the project measures how full the hotels are, how much each room earns, and how much money is lost to cancellations. It also shows which days and weeks are busy or quiet, what drives guest satisfaction, and which hotels lead or lag. The project ends with a forecast that flags weak weeks two weeks ahead.
 
@@ -34,9 +34,9 @@ First, the data is cleaned and checked so the results can be trusted. Then the p
 5. **The hotel decides the guest experience.** The hotel explains about 36% of the differences in ratings; the city explains about 1%.
 6. **Early bookings warn of weak weeks.** A booking-pace forecast made 14 days ahead misses by 2.3 points, against 5.0 for simple rules.
 
-![Booked vs used occupancy, and revenue per room](outputs/task8_occupancy_gap_and_revpar_heatmap.png)
+![Booked vs used occupancy, and revenue per room](Visual_Outputs/task08_occupancy_gap_and_revpar_heatmap.png)
 
-![Forecast vs actual occupancy](outputs/task15_forecast_vs_actual.png)
+![Forecast vs actual occupancy](Visual_Outputs/task15_forecast_vs_actual.png)
 
 ---
 
@@ -74,63 +74,75 @@ A booking worth 9,100 was cancelled, so only 3,640 (40%) was kept. This is the h
 
 ### About the sample data in this repository
 
-The `data` folder holds **the first 100 rows of each file** (the small files are complete). It lets you see the structure and the columns, not reproduce the full results. The [sample outputs](sample_outputs) and the [charts](outputs) show the results of the **full-data run**. The scripts are written for the full dataset and several will not run on the 100-row sample. The full dataset is available on request.
+The `Dataset` folder holds **the first 100 rows of each file** (the small files are complete). In this sample, two files carry the extra ending `_sample_datatable`: `dim_date_sample_datatable.csv` and `fact_aggregated_bookings_sample_datatable.csv`. It lets you see the structure and the columns, not reproduce the full results. The [sample outputs](Sample_Outputs) and the [charts](Visual_Outputs) show the results of the **full-data run**. The scripts are written for the full dataset and several will not run on the 100-row sample. The full dataset is available on request.
 
 ---
 
 ## The 15 tasks
 
-Each task has a Python file with the code and a short page with the printed results and charts.
+Each task has a Python file with the code and a short page with the printed results and links to the charts.
 
 ### Part 1: Preparing and understanding the data (Tasks 1 to 7)
 
 | # | The question | What the analysis found | Open |
 |---|---|---|---|
-| 1 | Can we trust the daily room-availability data? | Two missing room counts are filled in, and six impossible records (more bookings than rooms) are removed. | [Code](tasks/task_1_prepare_aggregated_bookings.py) · [Results](sample_outputs/task_1_sample_output.md) |
-| 2 | Can we trust the individual booking records? | Nine bookings with invalid guest numbers and five obvious typing mistakes in revenue are removed. Mixed date styles are fixed. | [Code](tasks/task_2_clean_booking_transactions.py) · [Results](sample_outputs/task_2_sample_output.md) |
-| 3 | Which room types and cities fill up best? | Bangalore has the fullest rooms (61.5%) and Hyderabad the emptiest (56.3%). The four room types are close together. | [Code](tasks/task_3_occupancy_by_room_class_and_city.py) · [Results](sample_outputs/task_3_sample_output.md) |
-| 4 | Do weekends fill up more than weekdays? | Yes: about 74% on weekends against 52% on weekdays, in every city. | [Code](tasks/task_4_weekday_vs_weekend_occupancy.py) · [Results](sample_outputs/task_4_sample_output.md) |
-| 5 | How does occupancy change from month to month? | It is stable from May to July in every city. | [Code](tasks/task_5_monthly_occupancy_with_august.py) · [Results](sample_outputs/task_5_sample_output.md) |
-| 6 | Where does the money come from? | Chennai earns the most (about 39% of revenue). Luxury hotels bring in about 62% of revenue. | [Code](tasks/task_6_revenue_analysis.py) · [Results](sample_outputs/task_6_sample_output.md) |
-| 7 | How satisfied are guests, and which booking channels earn most? | Bangalore guests are happiest (3.78 out of 5) and Hyderabad guests least (3.41). | [Code](tasks/task_7_guest_satisfaction_and_booking_channels.py) · [Results](sample_outputs/task_7_sample_output.md) |
+| 1 | Can we trust the daily room-availability data? | Two missing room counts are filled in, and six impossible records (more bookings than rooms) are removed. | [Code](Tasks/task_01.py) · [Results](Sample_Outputs/task_01_sample_output.md) |
+| 2 | Can we trust the individual booking records? | Nine bookings with invalid guest numbers and five obvious typing mistakes in revenue are removed. Mixed date styles are fixed. | [Code](Tasks/task_02.py) · [Results](Sample_Outputs/task_02_sample_output.md) |
+| 3 | Which room types and cities fill up best? | Bangalore has the fullest rooms (61.5%) and Hyderabad the emptiest (56.3%). The four room types are close together. | [Code](Tasks/task_03.py) · [Results](Sample_Outputs/task_03_sample_output.md) |
+| 4 | Do weekends fill up more than weekdays? | Yes: about 74% on weekends against 52% on weekdays, in every city. | [Code](Tasks/task_04.py) · [Results](Sample_Outputs/task_04_sample_output.md) |
+| 5 | How does occupancy change from month to month? | It is stable from May to July in every city. | [Code](Tasks/task_05.py) · [Results](Sample_Outputs/task_05_sample_output.md) |
+| 6 | Where does the money come from? | Chennai earns the most (about 39% of revenue). Luxury hotels bring in about 62% of revenue. | [Code](Tasks/task_06.py) · [Results](Sample_Outputs/task_06_sample_output.md) |
+| 7 | How satisfied are guests, and which booking channels earn most? | Bangalore guests are happiest (3.78 out of 5) and Hyderabad guests least (3.41). | [Code](Tasks/task_07.py) · [Results](Sample_Outputs/task_07_sample_output.md) |
 
 ### Part 2: Advanced hotel-industry analysis (Tasks 8 to 15)
 
 | # | The question | What the analysis found | Open |
 |---|---|---|---|
-| 8 | **KPI scorecard.** How is each hotel doing on occupancy, ADR and RevPAR? | The chain books 57.9% of its rooms, but guests actually use only 40.6%. Chennai earns the most per room (RevPAR 8,907) and Kochi the least (5,411). | [Code](tasks/task_8_hotel_kpi_scorecard.py) · [Results](sample_outputs/task_8_sample_output.md) |
-| 9 | **Booking behaviour.** How far ahead do guests book, and how long do they stay? | Guests book 3.7 days ahead and stay 2.4 nights on average. Luxury guests plan earlier (4.6 days) and stay longer (2.7 nights) than Business guests (2.2 days, 1.8 nights). | [Code](tasks/task_9_booking_behaviour_lead_time_and_stay.py) · [Results](sample_outputs/task_9_sample_output.md) |
-| 10 | **Cancellations.** How much money is lost, and where? | About 1 booking in 4 is cancelled. Roughly 299 million (14.9% of booked value) is lost even after cancellation fees. The rate is almost the same in every city, channel and room type, so there is no single place to fix. | [Code](tasks/task_10_cancellations_and_revenue_leakage.py) · [Results](sample_outputs/task_10_sample_output.md) |
-| 11 | **Booking channels.** Does the business depend too much on one channel? | No. It behaves as if it had about 4.8 equally sized channels, and the mix is steady every week. | [Code](tasks/task_11_booking_channel_mix_and_dependency.py) · [Results](sample_outputs/task_11_sample_output.md) |
-| 12 | **Busy and quiet periods.** When is demand strong or weak? | Saturdays and Sundays run about 27% above an average day. 5 of 13 full weeks were "soft" (about 11 points lower, roughly 1,900 fewer rooms booked), and every hotel was affected. | [Code](tasks/task_12_demand_seasonality_and_soft_weeks.py) · [Results](sample_outputs/task_12_sample_output.md) |
-| 13 | **Guest satisfaction.** What drives ratings? | The hotel itself explains about 36% of the differences in ratings; the city explains about 1%. Hotel ratings fall into three groups (about 4.3, 3.0 and 2.3 out of 5). | [Code](tasks/task_13_guest_satisfaction_drivers.py) · [Results](sample_outputs/task_13_sample_output.md) |
-| 14 | **Hotel ranking.** Which hotels lead or lag overall? | Hotels are scored on occupancy, price, ratings and cancellations. Three hotels (17559, 17563, 19562) stay in the top 5 under any reasonable weighting; hotel 18563 is a consistent laggard. | [Code](tasks/task_14_hotel_performance_matrix_and_ranking.py) · [Results](sample_outputs/task_14_sample_output.md) |
-| 15 | **Early warning.** Can we see a quiet week coming? | Yes, to a useful degree. A forecast made 14 days early from bookings made 20+ days ahead was off by 2.3 occupancy points on average (5.0 for simple rules) and called 6 of 7 weeks correctly. It rests on only 7 test weeks, so treat it as an encouraging first result. | [Code](tasks/task_15_demand_forecasting_with_booking_pace.py) · [Results](sample_outputs/task_15_sample_output.md) |
+| 8 | **KPI scorecard.** How is each hotel doing on occupancy, ADR and RevPAR? | The chain books 57.9% of its rooms, but guests actually use only 40.6%. Chennai earns the most per room (RevPAR 8,907) and Kochi the least (5,411). | [Code](Tasks/task_08.py) · [Results](Sample_Outputs/task_08_sample_output.md) |
+| 9 | **Booking behaviour.** How far ahead do guests book, and how long do they stay? | Guests book 3.7 days ahead and stay 2.4 nights on average. Luxury guests plan earlier (4.6 days) and stay longer (2.7 nights) than Business guests (2.2 days, 1.8 nights). | [Code](Tasks/task_09.py) · [Results](Sample_Outputs/task_09_sample_output.md) |
+| 10 | **Cancellations.** How much money is lost, and where? | About 1 booking in 4 is cancelled. Roughly 299 million (14.9% of booked value) is lost even after cancellation fees. The rate is almost the same in every city, channel and room type, so there is no single place to fix. | [Code](Tasks/task_10.py) · [Results](Sample_Outputs/task_10_sample_output.md) |
+| 11 | **Booking channels.** Does the business depend too much on one channel? | No. It behaves as if it had about 4.8 equally sized channels, and the mix is steady every week. | [Code](Tasks/task_11.py) · [Results](Sample_Outputs/task_11_sample_output.md) |
+| 12 | **Busy and quiet periods.** When is demand strong or weak? | Saturdays and Sundays run about 27% above an average day. 5 of 13 full weeks were "soft" (about 11 points lower, roughly 1,900 fewer rooms booked), and every hotel was affected. | [Code](Tasks/task_12.py) · [Results](Sample_Outputs/task_12_sample_output.md) |
+| 13 | **Guest satisfaction.** What drives ratings? | The hotel itself explains about 36% of the differences in ratings; the city explains about 1%. Hotel ratings fall into three groups (about 4.3, 3.0 and 2.3 out of 5). | [Code](Tasks/task_13.py) · [Results](Sample_Outputs/task_13_sample_output.md) |
+| 14 | **Hotel ranking.** Which hotels lead or lag overall? | Hotels are scored on occupancy, price, ratings and cancellations. Three hotels (17559, 17563, 19562) stay in the top 5 under any reasonable weighting; hotel 18563 is a consistent laggard. | [Code](Tasks/task_14.py) · [Results](Sample_Outputs/task_14_sample_output.md) |
+| 15 | **Early warning.** Can we see a quiet week coming? | Yes, to a useful degree. A forecast made 14 days early from bookings made 20+ days ahead was off by 2.3 occupancy points on average (5.0 for simple rules) and called 6 of 7 weeks correctly. It rests on only 7 test weeks, so treat it as an encouraging first result. | [Code](Tasks/task_15.py) · [Results](Sample_Outputs/task_15_sample_output.md) |
 
 ---
 
 ## How to explore this repository in 2 minutes
 
 1. Read the **Key findings** above.
-2. Open a page in [`sample_outputs`](sample_outputs), for example [Task 8](sample_outputs/task_8_sample_output.md), to see the printed results and charts.
-3. Browse the 20 finished charts in [`outputs`](outputs). Each carries the author's mark.
-4. Read the code in [`tasks`](tasks). Every step has a plain-English comment.
+2. Open a page in [`Sample_Outputs`](Sample_Outputs), for example [Task 8](Sample_Outputs/task_08_sample_output.md), to see the printed results and links to the charts.
+3. Browse the 20 finished charts in [`Visual_Outputs`](Visual_Outputs). Each carries the author's mark.
+4. Read the code in [`Tasks`](Tasks). Every step has a plain-English comment.
 
 ---
 
 ## What is in this repository
 
 ```
-hotel-occupancy-revenue-eda/
-├── README.md          This guide
-├── LICENSE            View-only license (© 2026 Noor Ahmad Sarker)
-├── Dataset/              Sample of the 6 data files (first 100 rows of each)
-├── Tasks/             The 15 tasks as plain Python files
-├── Sample_Outputs/    Printed results and charts for each task, readable as web pages
-└── Visual_Outputs/           The 20 charts, as images
+KHG-Hotel-Occupancy-Revenue-Demand-Analysis/
+├── README.md         This guide
+├── LICENSE           View-only license (© 2026 Noor Ahmad Sarker)
+├── Dataset/          Sample of the 6 data files (first 100 rows of each)
+├── Tasks/            The 15 tasks as plain Python files
+├── Sample_Outputs/   Printed results and chart links for each task, readable as web pages
+└── Visual_Outputs/   The 20 charts, as images
 ```
 
 When the tasks are run on the full dataset, they also create a `cleaned_data` folder (clean versions of the data, created by Tasks 1, 2 and 8). That folder is not included here.
+
+---
+
+## Running the code (full dataset)
+
+The full dataset is available on request. With it, the tasks run in number order:
+
+1. Put the six full data files in the `Dataset/` folder (use the plain file names, for example `dim_date.csv`).
+2. Run **Task 1** and **Task 2**, which create the clean files in `cleaned_data/`.
+3. Run **Task 8** before **Task 14** (Task 14 uses the hotel scorecard from Task 8). The other tasks can run in any order after Tasks 1 and 2.
+
+The Python files are run from the project folder, for example `python Tasks/task_01.py`. Python with `pandas`, `numpy`, `matplotlib` and `seaborn` is needed.
 
 ---
 
@@ -167,8 +179,8 @@ Data cleaning and validation · hospitality KPIs (occupancy, ADR, RevPAR) · pla
 
 **Noor Ahmad Sarker** is an Analytics Engineer who works with business intelligence, data analytics and data warehousing, using Power BI, SQL, Snowflake and Python.
 
-- LinkedIn: www.linkedin.com/in/noor-ahmad-sarker-7404521a0
-- Portfolio: https://codebasics.io/portfolio/Noor-Ahmad-Sarker
+- LinkedIn: [Click Here](www.linkedin.com/in/noor-ahmad-sarker-7404521a0)
+- Portfolio: [Click Here](https://noorahmadsarker.github.io/)
 - Email: rayhan.ruet1559@gmail.com
 
 ---
