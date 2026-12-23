@@ -179,7 +179,7 @@ Data cleaning and validation · hospitality KPIs (occupancy, ADR, RevPAR) · pla
 
 **Noor Ahmad Sarker** is an Analytics Engineer who works with business intelligence, data analytics and data warehousing, using Power BI, SQL, Snowflake and Python.
 
-- LinkedIn: [Click Here](www.linkedin.com/in/noor-ahmad-sarker-7404521a0)
+- LinkedIn: [Noor Ahmad Sarker](https://www.linkedin.com/in/noor-ahmad-sarker-7404521a0)
 - Portfolio: [Click Here](https://noorahmadsarker.github.io/)
 - Email: rayhan.ruet1559@gmail.com
 
