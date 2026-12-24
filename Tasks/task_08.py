@@ -1,3 +1,4 @@
+# © 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the LICENSE file.
 # %% [markdown]
 # # Task 8: Hotel KPI Scorecard (Occupancy, ADR and RevPAR)
 #
@@ -25,6 +26,8 @@
 # counts equally. The gap is about one point (for example Bangalore: 61.5% in Task 3, 60.5% here).
 #
 # **Run Tasks 1 and 2 first.**
+#
+# *© 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the LICENSE file.*
 
 # %%
 # Tools: pandas works with tables, numpy does safe maths, matplotlib and seaborn draw charts.
@@ -39,11 +42,10 @@ from matplotlib.colors import LinearSegmentedColormap
 # These lines tell Python where your project folders are. Each name is a folder inside the
 # main project folder, and the code must be run from that main folder.
 # You only need to edit a name if you renamed the folder in your own copy of the project.
-# (In Google Colab, use the notebooks: their first cell connects to your Google Drive folder for you.)
-DATA_DIR = Path("data")             # folder holding the 6 ORIGINAL csv files (never changed)
-CLEAN_DIR = Path("cleaned_data")    # folder for the cleaned files that the tasks create and reuse
-OUT_DIR = Path("outputs")           # folder where the charts (PNG pictures) are saved
-OUT_DIR.mkdir(exist_ok=True)        # create the outputs folder if it does not exist yet
+DATA_DIR = Path("Dataset")          # folder holding the 6 original csv files (this public copy keeps the first 100 rows of each)
+CLEAN_DIR = Path("cleaned_data")    # cleaned files made by Tasks 1, 2 and 8 (run those first; not stored in the repository)
+OUT_DIR = Path("Visual_Outputs")    # folder where the charts (PNG pictures) are saved
+OUT_DIR.mkdir(exist_ok=True)        # create the Visual_Outputs folder if it does not exist yet
 
 # Chart look: one clean, colour-blind-friendly style used by every chart in this project.
 INK, SOFT, GRID = "#0b0b0b", "#52514e", "#e3e2de"
@@ -199,7 +201,9 @@ for ax, (column, title, label) in zip(axes, panels):
     ax.set_axisbelow(True)
 fig.suptitle("Headline KPIs by city, May to July 2022", x=0.01, ha="left", fontweight="bold")
 fig.tight_layout()
-fig.savefig(OUT_DIR / "task8_kpis_by_city.png", dpi=150)
+# Add the author's copyright mark in the bottom-right corner of the chart.
+fig.text(0.995, 0.003, "© Noor Ahmad Sarker", ha="right", va="bottom", fontsize=7.5, color="#7a7a7a")
+fig.savefig(OUT_DIR / "task08_kpis_by_city.png", dpi=150)
 plt.show()
 
 # %%
@@ -232,7 +236,9 @@ ax2.set_xlabel("")
 ax2.set_ylabel("")
 ax2.tick_params(axis="y", rotation=0)
 fig.tight_layout()
-fig.savefig(OUT_DIR / "task8_occupancy_gap_and_revpar_heatmap.png", dpi=150)
+# Add the author's copyright mark in the bottom-right corner of the chart.
+fig.text(0.995, 0.003, "© Noor Ahmad Sarker", ha="right", va="bottom", fontsize=7.5, color="#7a7a7a")
+fig.savefig(OUT_DIR / "task08_occupancy_gap_and_revpar_heatmap.png", dpi=150)
 plt.show()
 
 # %% [markdown]
