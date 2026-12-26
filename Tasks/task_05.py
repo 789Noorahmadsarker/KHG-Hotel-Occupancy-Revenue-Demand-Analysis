@@ -1,3 +1,4 @@
+# © 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the LICENSE file.
 # %% [markdown]
 # # Task 5: Month-by-Month Occupancy by City, Including the New August Data
 #
@@ -7,6 +8,8 @@
 # be combined.
 #
 # **Run Task 1 first**: it creates the clean occupancy file used here.
+#
+# *© 2026 Noor Ahmad Sarker. All rights reserved. For viewing only; see the LICENSE file.*
 
 # %%
 # Tools: pandas works with tables, numpy helps with number checks, matplotlib draws charts.
@@ -19,11 +22,10 @@ import matplotlib.pyplot as plt
 # These lines tell Python where your project folders are. Each name is a folder inside the
 # main project folder, and the code must be run from that main folder.
 # You only need to edit a name if you renamed the folder in your own copy of the project.
-# (In Google Colab, use the notebooks: their first cell connects to your Google Drive folder for you.)
-DATA_DIR = Path("data")             # folder holding the 6 ORIGINAL csv files (never changed)
-CLEAN_DIR = Path("cleaned_data")    # folder for the cleaned files that the tasks create and reuse
-OUT_DIR = Path("outputs")           # folder where the charts (PNG pictures) are saved
-OUT_DIR.mkdir(exist_ok=True)        # create the outputs folder if it does not exist yet
+DATA_DIR = Path("Dataset")          # folder holding the 6 original csv files (this public copy keeps the first 100 rows of each)
+CLEAN_DIR = Path("cleaned_data")    # cleaned files made by Tasks 1, 2 and 8 (run those first; not stored in the repository)
+OUT_DIR = Path("Visual_Outputs")    # folder where the charts (PNG pictures) are saved
+OUT_DIR.mkdir(exist_ok=True)        # create the Visual_Outputs folder if it does not exist yet
 
 # %% [markdown]
 # ## Step 1: Build the May to July table with hotel and room details
@@ -131,5 +133,7 @@ ax.legend(title="Month", labels=["May 22", "Jun 22", "Jul 22"])
 ax.spines[["top", "right"]].set_visible(False)
 plt.xticks(rotation=0)
 fig.tight_layout()
-fig.savefig(OUT_DIR / "task5_city_occupancy_by_month.png", dpi=150)
+# Add the author's copyright mark in the bottom-right corner of the chart.
+fig.text(0.995, 0.003, "© Noor Ahmad Sarker", ha="right", va="bottom", fontsize=7.5, color="#7a7a7a")
+fig.savefig(OUT_DIR / "task05_city_occupancy_by_month.png", dpi=150)
 plt.show()
